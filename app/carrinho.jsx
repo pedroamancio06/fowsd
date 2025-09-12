@@ -1,31 +1,11 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useCart } from "../context/CartContext.jsx";
 
 export default function CarrinhoScreen() {
   const router = useRouter();
-
-  const [carrinho, setCarrinho] = useState([
-    { id: "1", nome: "Produto 1", preco: 129.9, quantidade: 2 },
-    { id: "2", nome: "Produto 2", preco: 79.9, quantidade: 1 },
-  ]);
-
-  const atualizarQuantidade = (id, delta) => {
-    setCarrinho(prev =>
-      prev.map(item =>
-        item.id === id
-          ? { ...item, quantidade: Math.max(1, item.quantidade + delta) }
-          : item
-      )
-    );
-  };
-
-  const removerProduto = (id) => {
-    setCarrinho(prev => prev.filter(item => item.id !== id));
-  };
-
-  const total = carrinho.reduce((acc, item) => acc + item.preco * item.quantidade, 0);
+  const { carrinho, removerProduto, atualizarQuantidade, total } = useCart();
 
   return (
     <View style={styles.container}>
@@ -35,10 +15,10 @@ export default function CarrinhoScreen() {
           <Ionicons name="arrow-back-outline" size={26} />
         </TouchableOpacity>
         <Text style={styles.title}>Carrinho de Compras</Text>
-        <View style={{ width: 26 }} /> {/* Placeholder para alinhamento */}
+        <View style={{ width: 26 }} />
       </View>
 
-      {/* Lista de produtos */}
+      {/* Lista */}
       {carrinho.map(item => (
         <View key={item.id} style={styles.card}>
           <View style={{ flex: 1 }}>

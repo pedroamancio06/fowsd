@@ -34,7 +34,7 @@ export default function LoginScreen() {
       <Text style={styles.forgot}>Esqueci minha senha</Text>
 
       {/* Login button */}
-      <TouchableOpacity style={styles.primaryButton} onPress={() => router.push("/produto")}>
+      <TouchableOpacity style={styles.primaryButton} onPress={() => router.push("/produtos")}>
         <Ionicons name="log-in-outline" size={20} color="white" />
         <Text style={styles.primaryButtonText}>Entrar</Text>
       </TouchableOpacity>

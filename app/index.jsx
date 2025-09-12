@@ -8,16 +8,6 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.openDrawer()}>
-         <Ionicons name="menu" size={28} color="black" />
-        </TouchableOpacity>
-
-        <Text style={styles.headerTitle}>F.O.W.S.D</Text>
-        <Ionicons name="person-outline" size={28} color="black" />
-      </View>
-
       {/* Logo */}
       <View style={styles.logoContainer}>
         <Ionicons name="leaf-outline" size={70} color="#999" />
